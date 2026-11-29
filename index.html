@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عالم أمينة الافتراضي | إهداء من يحيى 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-light: #ffeef4;
+            --pink-soft: #ffc2d1;
+            --pink-main: #ff4d85;
+            --pink-dark: #c9184a;
+            --glass: rgba(255, 255, 255, 0.88);
+            --shadow: 0 15px 35px rgba(201, 24, 74, 0.22);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe3ec 50%, #ffd6e0 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #2b2d42;
+            position: relative;
+        }
+
+        /* تأثير السلوموشن والانتقالات السينمائية */
+        .screen {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.06);
+            filter: blur(8px);
+            transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+                        filter 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 10;
+            overflow-y: auto;
+        }
+
+        .screen.active {
+            opacity: 1;
+            pointer-events: all;
+            transform: scale(1);
+            filter: blur(0);
+        }
+
+        /* خلفية القلوب والبتلات العائمة */
+        #particles-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .floating-item {
+            position: absolute;
+            bottom: -50px;
+            animation: floatUp linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+            20% { opacity: 0.8; }
+            80% { opacity: 0.8; }
+            100% { transform: translateY(-110vh) rotate(360deg) scale(1.2); opacity: 0; }
+        }
+
+        /* البطاقات الزجاجية */
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 2px solid rgba(255, 255, 255, 0.95);
+            border-radius: 28px;
+            padding: 26px 22px;
+            max-width: 540px;
+            width: 100%;
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+            z-index: 20;
+        }
+
+        /* فقاعة الكلام المتحركة فوق الشخصية */
+        .speech-bubble {
+            background: #ffffff;
+            border: 2px solid var(--pink-soft);
+            border-radius: 22px;
+            padding: 14px 18px;
+            margin-bottom: 12px;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(255, 77, 133, 0.15);
+            min-height: 70px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 12px 12px 0;
+            border-style: solid;
+            border-color: #ffffff transparent transparent;
+        }
+
+        .char-name-badge {
+            background: linear-gradient(45deg, var(--pink-main), var(--pink-dark));
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 3px 16px;
+            border-radius: 20px;
+            margin-bottom: 6px;
+            display: inline-block;
+            box-shadow: 0 4px 10px rgba(201, 24, 74, 0.3);
+        }
+
+        .typing-text {
+            font-size: 1.02rem;
+            font-weight: 600;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* حاوية الشخصية المرسومة */
+        .character-stage {
+            width: 185px;
+            height: 220px;
+            margin: 0 auto 10px;
+            position: relative;
+            animation: breathe 3.5s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+
+        /* الأزرار وحقول الإدخال */
+        .btn {
+            background: linear-gradient(135deg, var(--pink-main), var(--pink-dark));
+            color: #fff;
+            border: none;
+            padding: 13px 32px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: 'Cairo', sans-serif;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(201, 24, 74, 0.35);
+            transition: all 0.35s ease;
+            margin-top: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 12px 25px rgba(201, 24, 74, 0.45);
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .option-btn {
+            width: 100%;
+            background: #fff;
+            color: #2b2d42;
+            border: 2px solid var(--pink-soft);
+            padding: 13px 18px;
+            border-radius: 16px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .option-btn:hover {
+            background: var(--pink-light);
+            border-color: var(--pink-main);
+            transform: translateX(-4px);
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--pink-soft);
+            border-radius: 16px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.1rem;
+            text-align: center;
+            outline: none;
+            transition: 0.3s;
+            background: rgba(255, 255, 255, 0.95);
+            margin-top: 12px;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            border-color: var(--pink-main);
+            box-shadow: 0 0 0 4px rgba(255, 77, 133, 0.15);
+        }
+
+        /* خلفية كلية التمريض الحقيقية (college.jpg) */
+        #screen-college {
+            background-color: #8ecae6;
+            background-image: linear-gradient(rgba(255, 240, 245, 0.18), rgba(43, 45, 66, 0.25)), url('college.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* شاشة العبارة الغزلية العابرة والتوليب */
+        .interlude-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #fff0f6 0%, #ffccd5 100%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            text-align: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.2s ease;
+            cursor: pointer;
+        }
+
+        .interlude-overlay.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .poem-box {
+            font-family: 'Amiri', serif;
+            font-size: 1.55rem;
+            line-height: 2.1;
+            color: #590d22;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 26px;
+            border: 2px solid #ffb3c1;
+            max-width: 600px;
+            box-shadow: 0 20px 50px rgba(89, 13, 34, 0.15);
+            position: relative;
+            z-index: 5;
+        }
+
+        .tap-hint {
+            margin-top: 20px;
+            font-size: 0.95rem;
+            color: #800f2f;
+            background: rgba(255,255,255,0.8);
+            padding: 6px 18px;
+            border-radius: 20px;
+            animation: pulse 1.8s infinite;
+            z-index: 5;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; transform: scale(0.98); }
+            50% { opacity: 1; transform: scale(1.03); }
+        }
+
+        /* أزهار التوليب المتلاشية */
+        .tulip-garden {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .tulip-item {
+            position: absolute;
+            font-size: 3.2rem;
+            animation: tulipBloomFade 4.5s ease-in-out forwards;
+        }
+
+        @keyframes tulipBloomFade {
+            0% { transform: scale(0.3) translateY(30px); opacity: 0; }
+            30% { transform: scale(1.15) translateY(0); opacity: 1; }
+            70% { transform: scale(1) translateY(-10px); opacity: 0.85; }
+            100% { transform: scale(0.8) translateY(-30px); opacity: 0; }
+        }
+
+        /* النوافذ المنبثقة (Modals) */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(43, 45, 66, 0.72);
+            backdrop-filter: blur(6px);
+            z-index: 150;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* القصيدة النهائية التي تكتب تدريجياً وتنزل الشاشة معها */
+        #final-poem-container {
+            max-height: 50vh;
+            overflow-y: auto;
+            padding: 20px;
+            background: #fff9fb;
+            border-radius: 20px;
+            border: 1.5px solid var(--pink-soft);
+            font-family: 'Amiri', serif;
+            font-size: 1.45rem;
+            line-height: 2.2;
+            color: #590d22;
+            margin: 15px 0;
+            scroll-behavior: smooth;
+            text-align: center;
+        }
+
+        /* معرض الذكريات للصور الحقيقية (8 صور) */
+        .memories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+            padding: 5px;
+        }
+
+        .memory-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 12px;
+            border: 2px solid var(--pink-soft);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .memory-img-box {
+            width: 100%;
+            height: 195px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            overflow: hidden;
+            background: #ffeef4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: zoom-in;
+        }
+
+        .memory-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .memory-img-box:hover img {
+            transform: scale(1.06);
+        }
+
+        .shake {
+            animation: shakeAnim 0.5s ease;
+        }
+
+        @keyframes shakeAnim {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        .share-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- جزيئات القلوب والورود الخلفية -->
+    <div id="particles-container"></div>
+
+    <!-- ==========================================
+         1. شاشة البداية (قفل الدخول)
+    =========================================== -->
+    <section id="screen-lock" class="screen active">
+        <div class="card">
+            <div style="font-size: 3rem; margin-bottom: 8px;">🔐💖</div>
+            <h2 style="color: var(--pink-dark); margin-bottom: 8px;">حل السؤال لبدأ اللعبة</h2>
+            <p style="color: #555; font-size: 0.95rem; margin-bottom: 15px;">بوابة الدخول إلى عالم صُنع خصيصاً لسلطانة القلب ✨</p>
+            
+            <div style="background: var(--pink-light); padding: 15px; border-radius: 16px; border: 1px dashed var(--pink-main);">
+                <p style="font-weight: 700; font-size: 1.1rem; color: #2b2d42;">
+                    ما هو تاريخ السعادة بالنسبة ليحيى؟<br>
+                    <span style="font-size: 0.9rem; color: var(--pink-dark);">(اذكر السنة فقط)</span>
+                </p>
+            </div>
+
+            <input type="text" id="year-input" placeholder="اكتبي السنة هنا..." maxlength="4" inputmode="numeric">
+            <p id="lock-error" style="color: #d90429; font-size: 0.9rem; margin-top: 8px; display: none; font-weight: 700;"></p>
+            
+            <button class="btn" onclick="checkStartYear()">
+                <span>بدأ اللعبة</span> <span>✨</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         2. واجهة كلية التمريض (خلفية college.jpg)
+    =========================================== -->
+    <section id="screen-college" class="screen">
+        <div class="card" style="background: rgba(255, 255, 255, 0.88);">
+            <div class="speech-bubble">
+                <span class="char-name-badge">👩‍⚕️ الممرضة أمينة</span>
+                <div id="welcome-typing" class="typing-text"></div>
+            </div>
+
+            <!-- شخصية أمينة المرسومة بالكود (إطلالة السكراب الطبي) -->
+            <div class="character-stage" id="char-outfit-1"></div>
+
+            <button class="btn" id="btn-start-quiz" style="display: none;" onclick="startQuizWithTulips()">
+                <span>ابدأ اللعب</span> <span>🌷💖</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         3. شاشة الأسئلة التفاعلية (3 مراحل)
+    =========================================== -->
+    <section id="screen-quiz" class="screen">
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <span id="question-counter" style="background: var(--pink-light); color: var(--pink-dark); padding: 4px 14px; border-radius: 15px; font-weight: 700; font-size: 0.9rem;">السؤال 1 من 3</span>
+                <span style="font-size: 1.3rem;">💝</span>
+            </div>
+
+            <div class="speech-bubble">
+                <span class="char-name-badge" id="quiz-char-title">👑 أمونة</span>
+                <div id="quiz-typing" class="typing-text"></div>
+            </div>
+
+            <!-- تتغير ملابس الشخصية المرسومة تلقائياً في كل سؤال -->
+            <div class="character-stage" id="quiz-character-container"></div>
+
+            <h3 id="question-title" style="color: var(--pink-dark); margin: 10px 0; font-size: 1.2rem;"></h3>
+
+            <!-- حاوية الخيارات أو مربع الكتابة -->
+            <div id="quiz-options-area"></div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         4. الشاشة الختامية + القصيدة المتحركة + الذكريات
+    =========================================== -->
+    <section id="screen-finale" class="screen">
+        <div class="card" style="max-width: 620px;">
+            <div class="speech-bubble">
+                <span class="char-name-badge">✨ عالم أمينة الافتراضي</span>
+                <div id="finale-typing" class="typing-text"></div>
+            </div>
+
+            <div class="character-stage" id="finale-character-container" style="height: 175px; width: 155px;"></div>
+
+            <div id="final-poem-box" style="display: none;">
+                <h3 style="color: var(--pink-dark); font-size: 1.15rem;">💌 رسالة أخيرة من يحيى إليكِ:</h3>
+                <div id="final-poem-container"></div>
+                <button class="btn" id="btn-open-memories" style="display: none;" onclick="openMemoriesModal()">
+                    <span>رؤية الذكريات</span> <span>📸✨</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         شاشة الفواصل الغزلية وأزهار التوليب
+    =========================================== -->
+    <div id="interlude-screen" class="interlude-overlay" onclick="dismissInterlude()">
+        <div class="tulip-garden" id="tulip-garden"></div>
+        <div class="poem-box" id="interlude-content"></div>
+        <div class="tap-hint">اضغطي في أي مكان على الشاشة للمتابعة 💕</div>
+    </div>
+
+    <!-- ==========================================
+         نافذة الردود الفكاهية والغزلية على الأسئلة
+    =========================================== -->
+    <div id="feedback-modal" class="modal-backdrop">
+        <div class="card" style="max-width: 460px;">
+            <div id="feedback-icon" style="font-size: 3.2rem; margin-bottom: 8px;">😍</div>
+            <h3 id="feedback-title" style="color: var(--pink-dark); margin-bottom: 10px;"></h3>
+            <p id="feedback-msg" style="font-size: 1.05rem; line-height: 1.8; color: #333; white-space: pre-line;"></p>
+            <button class="btn" onclick="closeFeedbackModal()">متابعة 💖</button>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         نافذة مشاركة الجواب الثالث (إنستغرام وغيره)
+    =========================================== -->
+    <div id="share-modal" class="modal-backdrop">
+        <div class="card" style="max-width: 440px;">
+            <div style="font-size: 2.8rem;">💌📲</div>
+            <h3 style="color: var(--pink-dark); margin: 8px 0;">وين تحبين تشاركين رسالتك ليحيى؟</h3>
+            <p style="font-size: 0.95rem; color: #555;">تم نسخ كلامك الجميل تلقائياً، اختاري التطبيق لإرساله الآن:</p>
+            <div class="share-grid">
+                <button class="btn" style="background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); margin-top:0;" onclick="shareToApp('instagram')">
+                    إنستغرام 📸
+                </button>
+                <button class="btn" style="background: #25D366; margin-top:0;" onclick="shareToApp('whatsapp')">
+                    واتساب 💬
+                </button>
+                <button class="btn" style="background: #0088cc; margin-top:0;" onclick="shareToApp('telegram')">
+                    تيليجرام ✈️
+                </button>
+                <button class="btn" style="background: #6c757d; margin-top:0;" onclick="finishShareAndGoFinale()">
+                    تم الإرسال ✅
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         نافذة الذكريات والصور الحقيقية (8 صور) والقصيدة
+    =========================================== -->
+    <div id="memories-modal" class="modal-backdrop">
+        <div class="card" style="max-width: 780px; max-height: 90vh; overflow-y: auto;">
+            <h2 style="color: var(--pink-dark); margin-bottom: 5px;">✨ هذه أيام ما تُنسى ✨</h2>
+            <p style="color: #666; font-size: 0.95rem; margin-bottom: 12px;">ذكريات محفورة في القلب بين يحيى وأمينة (اضغطي على أي صورة لتكبيرها)</p>
+
+            <!-- قصيدة الذكريات -->
+            <div style="background: #fff0f5; border: 1.5px solid #ffb3c1; border-radius: 18px; padding: 18px; font-family: 'Amiri', serif; font-size: 1.3rem; line-height: 2; color: #590d22; margin-bottom: 15px;">
+                سألت السماء اليوم: ما بك باكية؟<br>
+                وكل من في الأرض حزناً غاروا<br>
+                قالت: "فرحاً".. فما ذنبي إذا<br>
+                مرت، فمالت نحوها الأشجار ؟<br>
+                مرت كأن الأرض خلقت لأجلها<br>
+                والورد حول خُطاها .. يستشار!<br>
+                تباهي بعطر لا يُعيرُ شذاه للـ<br>
+                جوري.. بل من سحرها يغار<br>
+                تختال صبحاً، والغمام يزفها<br>
+                بدموع شوق.. كلها استبشار<br>
+                قالت لها الأزهار: "أنت أميرة"<br>
+                فقالت: "أنا.. والأصل بي أزهار"
+            </div>
+
+            <!-- شبكة الصور الحقيقية mem1.jpg إلى mem8.jpg -->
+            <div class="memories-grid">
+                <div class="memory-card">
+                    <div class="memory-img-box" onclick="zoomImage('mem1.jpeg')">
+                        <img src="mem1.jpeg" alt="ذكرى 1" onerror="this.parentElement.innerHTML='<span style=\'color:#c9184a;font-weight:bold;\'>mem1.jpg 📸</span>'">
+                    </div>
+                    <h4 style="color: var(--pink-dark);">أجمل توقيع بالكوكب 💙</h4>
+                    <p style="font-size: 0.85rem; color: #555;">لما ينكتب اسم "يحيى" على كف التمريض.. يصير للتعب طعم ثاني.</p>
+                </div>
+
+                <div class="memory-card">
+                    <div class="memory-img-box" onclick="zoomImage('mem2.jpeg')">
+                        <img src="mem2.jpeg" alt="ذكرى 2" onerror="this.parentElement.innerHTML='<span style=\'color:#c9184a;font-weight:bold;\'>mem2.jpg 📸</span>'">
+                    </div>
+                    <h4 style="color: var(--pink-dark);">آيس كريم وضحكتك 🍨</h4>
+                    <p style="font-size: 0.85rem; color: #555;">أحلى طلعة وأحلى لحظات تبقى بالبال وما تنمحي.</p>
+                </div>
+
+                <div class="memory-card">
+                    <div class="memory-img-box" onclick="zoomImage('mem3.jpeg')">
+                        <img src="mem3.jpeg" alt="ذكرى 3" onerror="this.parentElement.innerHTML='<span style=\'color:#c9184a;font-weight:bold;\'>mem3.jpg 📸</span>'">
+                    </div>
+                    <h4 style="color: var(--pink-dark);">كلماتك اللي ترد الروح 💌</h4>
+                    <p style="font-size: 0.85rem; color: #555;">أجمل معايدة وأصدق دعوة من سلطانة القلب.</p>
+                </div>
+
+                <div class="memory-card">
+                    <div class="memory-img-box" onclick="zoomImage('mem4.jpeg')">
+                        <img src="mem4.jpeg" alt="ذكرى 4" onerror="this.parentElement.innerHTML='<span style=\'color:#c9184a;font-weight:bold;\'>mem4.jpg 📸</span>'">
+                    </div>
+                    <h4 style="color: var(--pink-dark);">جنون الملاحظة 🌙</h4>
+                    <p style="font-size: 0.85rem; color: #555;">سوالف الفجر والتركيز بأدق التفاصيل.</p>
+                </div>
+
+                <div class="memory-card">
+                    <div class="memory-img-box" onclick="zoomImage('mem5.jpeg')">
+                        <img src="mem5.jpeg" alt="ذكرى 5" onerror="this.parentElement.innerHTML='<span style=\'color:#c9184a;font-weight:bold;\'>mem5.jpg 📸</span>'">
+                    </div>
+                    <h4 style="color: var(--pink-dark);">أيام الكلية والتدريب 🩺</h4>
+                    <p style="font-size: 0.85rem; color: #555;">لقطات عفوية من قلب المستشفى والدوام.</p>
+                </div>
+
+                <div class="memory-card">
+                    <div class="memory-img-box" onclick="zoomImage('mem6.jpeg')">
+                        <img src="mem6.jpeg" alt="ذكرى 6" onerror="this.parentElement.innerHTML='<span style=\'color:#c9184a;font-weight:bold;\'>mem6.jpg 📸</span>'">
+                    </div>
+                    <h4 style="color: var(--pink-dark);">تفاصيل التمريض الجميلة 👩‍⚕️</h4>
+                    <p style="font-size: 0.85rem; color: #555;">كل لحظة بوجودك إلها ذكرى خاصة ما تتكرر.</p>
+                </div>
+
+                <div class="memory-card">
+                    <div class="memory-img-box" onclick="zoomImage('mem7.jpeg')">
+                        <img src="mem7.jpeg" alt="ذكرى 7" onerror="this.parentElement.innerHTML='<span style=\'color:#c9184a;font-weight:bold;\'>mem7.jpg 📸</span>'">
+                    </div>
+                    <h4 style="color: var(--pink-dark);">بداية الفهم العميق ✨</h4>
+                    <p style="font-size: 0.85rem; color: #555;">لما الأرواح تفهم بعضها بدون ما تحتاج شرح.</p>
+                </div>
+
+                <div class="memory-card">
+                    <div class="memory-img-box" onclick="zoomImage('mem8.jpeg')">
+                        <img src="mem8.jpeg" alt="ذكرى 8" onerror="this.parentElement.innerHTML='<span style=\'color:#c9184a;font-weight:bold;\'>mem8.jpg 📸</span>'">
+                    </div>
+                    <h4 style="color: var(--pink-dark);">الشعر والمواقف 🖋️❤️</h4>
+                    <p style="font-size: 0.85rem; color: #555;">من أعمق النقاشات لأجمل قصائد انكتبت لعيونك.</p>
+                </div>
+            </div>
+
+            <button class="btn" onclick="document.getElementById('memories-modal').classList.remove('open')">إغلاق الذكريات 💕</button>
+        </div>
+    </div>
+
+    <!-- نافذة تكبير الصورة عند الضغط عليها -->
+    <div id="zoom-modal" class="modal-backdrop" onclick="this.classList.remove('open')" style="z-index: 250; cursor: zoom-out;">
+        <img id="zoomed-img" src="" style="max-width: 92vw; max-height: 88vh; border-radius: 20px; border: 3px solid #fff; box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
+    </div>
+
+    <script>
+        /* ==============================================================
+           1. شخصية الممرضة أمينة المرسومة بالكود (4 إطلالات مختلفة)
+        ============================================================== */
+        function getAminaSVG(outfitType) {
+            const outfits = {
+                1: { // سكراب التمريض الأزرق الملكي + سماعة طبية
+                    top: "#1d4ed8", collar: "#1e3a8a",
+                    hijab: "#f8fafc", hijabShadow: "#e2e8f0",
+                    accessory: `
+                        <path d="M72 132 Q65 165 85 178" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M128 132 Q135 165 115 178" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="115" cy="180" r="7" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+                        <rect x="112" y="152" width="22" height="12" rx="3" fill="#fff"/>
+                        <text x="123" y="160" font-size="6" fill="#1d4ed8" text-anchor="middle" font-weight="bold">أمينة</text>
+                    `
+                },
+                2: { // فستان وردي أميري + تاج ذهبي
+                    top: "#ff4d85", collar: "#c9184a",
+                    hijab: "#ffe5ec", hijabShadow: "#ffc2d1",
+                    accessory: `
+                        <path d="M76 42 L82 26 L92 36 L100 22 L108 36 L118 26 L124 42 Z" fill="#ffd166" stroke="#d4af37" stroke-width="1.5"/>
+                        <circle cx="100" cy="34" r="3" fill="#ff4d85"/>
+                        <path d="M90 135 Q100 148 110 135" fill="none" stroke="#ffd166" stroke-width="2"/>
+                        <text x="100" y="152" font-size="11" text-anchor="middle">💖</text>
+                    `
+                },
+                3: { // إطلالة بنفسجية أنيقة مع نجوم
+                    top: "#7b2cbf", collar: "#5a189a",
+                    hijab: "#f3e8ff", hijabShadow: "#e9d5ff",
+                    accessory: `
+                        <text x="65" y="165" font-size="13">✨</text>
+                        <text x="125" y="165" font-size="13">🌙</text>
+                        <path d="M88 138 Q100 152 112 138" fill="none" stroke="#e0aaff" stroke-width="2.5"/>
+                    `
+                },
+                4: { // معطف أبيض أنيق وورود
+                    top: "#ffffff", collar: "#ff758f",
+                    hijab: "#ffccd5", hijabShadow: "#ffb3c1",
+                    accessory: `
+                        <rect x="96" y="135" width="8" height="65" fill="#ffccd5"/>
+                        <text x="118" y="165" font-size="14">🌷</text>
+                        <text x="72" y="165" font-size="14">👑</text>
+                    `
+                }
+            };
+
+            const o = outfits[outfitType] || outfits[1];
+
+            return `
+            <svg viewBox="0 0 200 220" width="100%" height="100%">
+                <circle cx="100" cy="105" r="82" fill="rgba(255, 182, 193, 0.35)"/>
+                <path d="M52 95 C52 42, 148 42, 148 95 C152 135, 140 165, 100 168 C60 165, 48 135, 52 95 Z" fill="${o.hijab}" stroke="${o.hijabShadow}" stroke-width="2.5"/>
+                <path d="M48 210 C50 155, 68 135, 100 135 C132 135, 150 155, 152 210 Z" fill="${o.top}" stroke="${o.collar}" stroke-width="2.5"/>
+                <path d="M82 135 L100 156 L118 135" fill="#ffe5d9" stroke="${o.collar}" stroke-width="2"/>
+                <rect x="91" y="118" width="18" height="22" rx="8" fill="#fbd3c1"/>
+                <path d="M68 85 C68 55, 132 55, 132 85 C132 115, 116 128, 100 128 C84 128, 68 115, 68 85 Z" fill="#ffe0d2"/>
+                <path d="M65 88 C65 48, 135 48, 135 88 C135 64, 65 64, 65 88 Z" fill="${o.hijabShadow}"/>
+                <path d="M77 78 Q84 74 91 77" fill="none" stroke="#4a3525" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M109 77 Q116 74 123 78" fill="none" stroke="#4a3525" stroke-width="2.2" stroke-linecap="round"/>
+                <ellipse cx="84" cy="88" rx="6.5" ry="7.5" fill="#2b1d14"/>
+                <ellipse cx="116" cy="88" rx="6.5" ry="7.5" fill="#2b1d14"/>
+                <circle cx="82" cy="85" r="2.3" fill="#ffffff"/>
+                <circle cx="86" cy="90" r="1.1" fill="#ffffff"/>
+                <circle cx="114" cy="85" r="2.3" fill="#ffffff"/>
+                <circle cx="118" cy="90" r="1.1" fill="#ffffff"/>
+                <path d="M76 85 L73 82" stroke="#2b1d14" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M124 85 L127 82" stroke="#2b1d14" stroke-width="1.5" stroke-linecap="round"/>
+                <ellipse cx="75" cy="99" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.55"/>
+                <ellipse cx="125" cy="99" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.55"/>
+                <path d="M99 94 Q97 99 101 100" fill="none" stroke="#d49a89" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M91 108 Q100 116 109 108" fill="none" stroke="#d90429" stroke-width="2.5" stroke-linecap="round"/>
+                ${o.accessory}
+            </svg>`;
+        }
+
+        function zoomImage(src) {
+            const zImg = document.getElementById('zoomed-img');
+            zImg.src = src;
+            document.getElementById('zoom-modal').classList.add('open');
+        }
+
+        /* ==============================================================
+           2. تأثير الكتابة التدريجية فوق الشخصية
+        ============================================================== */
+        let typingTimer = null;
+        function typeWriter(elementId, text, speed = 38, callback = null) {
+            clearInterval(typingTimer);
+            const el = document.getElementById(elementId);
+            el.innerHTML = "";
+            let i = 0;
+            typingTimer = setInterval(() => {
+                if (i < text.length) {
+                    el.innerHTML += text.charAt(i) === '\n' ? '<br>' : text.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(typingTimer);
+                    if (callback) callback();
+                }
+            }, speed);
+        }
+
+        /* ==============================================================
+           3. التنقل بين الشاشات والفواصل الغزلية
+        ============================================================== */
+        function switchScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        let interludeCallback = null;
+
+        function showInterlude(htmlContent, withTulips = false, callback = null) {
+            const overlay = document.getElementById('interlude-screen');
+            const content = document.getElementById('interlude-content');
+            const garden = document.getElementById('tulip-garden');
+            
+            content.innerHTML = htmlContent;
+            garden.innerHTML = "";
+            interludeCallback = callback;
+
+            if (withTulips) {
+                const tulips = ['🌷', '🌸', '🌺', '🌷', '💮'];
+                for (let i = 0; i < 26; i++) {
+                    const t = document.createElement('div');
+                    t.className = 'tulip-item';
+                    t.innerText = tulips[i % tulips.length];
+                    t.style.left = Math.random() * 92 + '%';
+                    t.style.top = Math.random() * 88 + '%';
+                    t.style.animationDelay = (Math.random() * 1.5) + 's';
+                    garden.appendChild(t);
+                }
+            }
+
+            overlay.classList.add('show');
+        }
+
+        function dismissInterlude() {
+            const overlay = document.getElementById('interlude-screen');
+            if (!overlay.classList.contains('show')) return;
+            overlay.classList.remove('show');
+            if (interludeCallback) {
+                const cb = interludeCallback;
+                interludeCallback = null;
+                setTimeout(cb, 500);
+            }
+        }
+
+        /* ==============================================================
+           4. منطق شاشة البداية (2004)
+        ============================================================== */
+        function checkStartYear() {
+            const val = document.getElementById('year-input').value.trim();
+            const err = document.getElementById('lock-error');
+
+            if (val === "2004") {
+                err.style.display = "none";
+                const poem1 = `
+                    <div style="font-size: 1.1rem; color: #ff4d85; font-family: 'Cairo', sans-serif; margin-bottom: 10px;">✨ صح يا شمسي وقمري وعشقي ✨</div>
+                    إني عشقتكِ واتخذتُ قراري<br>
+                    فَلِمَنْ يا ترى أُقدّمُ أعذاري؟<br>
+                    أأعتذرُ للقلبِ الذي قد أحبّكِ؟<br>
+                    أم للعينِ التي أضناها انتظاري؟<br>
+                    لقد اخترتُ حبكِ دونَ خوفٍ<br>
+                    وجعلتُ من عينيكِ أجملَ داري 💖
+                `;
+                showInterlude(poem1, false, () => {
+                    enterCollegeScreen();
+                });
+            } else {
+                err.innerText = "خطأ يا روحي! فكري زين.. سنة ميلاد السعادة شنو؟ 😉";
+                err.style.display = "block";
+                const card = document.querySelector('#screen-lock .card');
+                card.classList.remove('shake');
+                void card.offsetWidth;
+                card.classList.add('shake');
+            }
+        }
+
+        document.getElementById('year-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') checkStartYear();
+        });
+
+        /* ==============================================================
+           5. شاشة كلية التمريض والترحيب
+        ============================================================== */
+        function enterCollegeScreen() {
+            switchScreen('screen-college');
+            document.getElementById('char-outfit-1').innerHTML = getAminaSVG(1);
+            
+            const welcomeMsg = "مرحباً بكِ يا أمينة 👋✨\nاووووووو، يال الصدفة أنا أيضاً اسمي أمينة! 😍\nبالحقيقة أنا أميرة وسلطانة قلب يحيى 👑💖\nهل أنتِ جاهزة للاختبار؟ 😉";
+            
+            setTimeout(() => {
+                typeWriter('welcome-typing', welcomeMsg, 35, () => {
+                    document.getElementById('btn-start-quiz').style.display = 'inline-flex';
+                });
+            }, 800);
+        }
+
+        function startQuizWithTulips() {
+            const poemTulip = `
+                <div style="font-size: 1.1rem; color: #c9184a; font-family: 'Cairo', sans-serif; margin-bottom: 10px;">🌷 إلى أميرتي وسلطانة قلبي 🌷</div>
+                عِطْرٌ وَوَرْدٌ أَنْتِ يَا قَمَرِي<br>
+                وَبَهَاءُ نُورِكِ جَلَّ فِي نَظَرِي<br>
+                يَا مَنْ بَثَثْتِ الحُبَّ فِي كَبِدِي<br>
+                فَنَمَا هَوَاكِ كَأَعْظَمِ الشَّجَرِ<br>
+                شَيَّدْتُ فِي جَفْنِي لَكِ وَطَناً<br>
+                فَخُذِي عُيُونِي وَاحْكُمِي وَمُرِي 👑❤️
+            `;
+            showInterlude(poemTulip, true, () => {
+                switchScreen('screen-quiz');
+                loadQuestion(0);
+            });
+        }
+
+        /* ==============================================================
+           6. نظام الأسئلة الثلاثة
+        ============================================================== */
+        let nextModalAction = null;
+
+        const questionsData = [
+            {
+                outfit: 2,
+                badge: "👑 أمونة",
+                speech: "ركزي زين يا روحي.. ترى يحيى يراقب إجابتك! 👀💕",
+                title: "السؤال الأول: ما هو أحلى شيء بالكون والدنيا؟ 🌍✨",
+                type: "mcq",
+                options: [
+                    { text: "الشمس ☀️", correct: false },
+                    { text: "القمر 🌙", correct: false },
+                    { text: "أمونة 👑💖", correct: true }
+                ]
+            },
+            {
+                outfit: 3,
+                badge: "🌙 سلطانة القلب",
+                speech: "انتبهي.. السؤال هذا فيه فخ لطيف، وكل تاريخ إله ذكرى بقلب يحيى! 🤫❤️",
+                title: "السؤال الثاني: ما هو أحلى تاريخ بالنسبة لكِ؟ 📅✨",
+                type: "mcq",
+                options: [
+                    { text: "30/5/2026 💌", tag: "confession" },
+                    { text: "29/11/2026 👑", tag: "bestday" },
+                    { text: "14/9/2026 📹", tag: "videocall" }
+                ]
+            },
+            {
+                outfit: 4,
+                badge: "🌷 أميرتي وروحي",
+                speech: "وصلنا لأهم سؤال.. اكتبيله من كل قلبك لأن كلامك راح يوصله مباشرة! 💌✍️",
+                title: "السؤال الثالث: برأيكِ ما هو أحلى شعور بالكون؟ 💭💖",
+                type: "text"
+            }
+        ];
+
+        function loadQuestion(index) {
+            const q = questionsData[index];
+            document.getElementById('question-counter').innerText = `السؤال ${index + 1} من 3`;
+            document.getElementById('quiz-char-title').innerText = q.badge;
+            document.getElementById('quiz-character-container').innerHTML = getAminaSVG(q.outfit);
+            document.getElementById('question-title').innerText = q.title;
+
+            const area = document.getElementById('quiz-options-area');
+            area.innerHTML = "";
+
+            typeWriter('quiz-typing', q.speech, 32);
+
+            if (q.type === "mcq") {
+                q.options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    btn.innerText = opt.text;
+                    btn.onclick = () => handleMCQAnswer(index, opt);
+                    area.appendChild(btn);
+                });
+            } else {
+                area.innerHTML = `
+                    <textarea id="open-answer-text" rows="4" placeholder="اكتبي شعورك الحلو هنا يا روحي... 💕"></textarea>
+                    <button class="btn" onclick="submitOpenAnswer()">
+                        <span>إرسال ليحيى</span> <span>🚀💌</span>
+                    </button>
+                `;
+            }
+        }
+
+        function handleMCQAnswer(qIndex, opt) {
+            if (qIndex === 0) {
+                if (opt.correct) {
+                    showFeedback(
+                        "😍💖",
+                        "عفيه على شمسي وقمري!",
+                        "أكيد أمونة هي شمس وقمر وروح وقلب يحيى!\n\nأبحرتُ سفينتي في الكونِ كلّهِ\nفلم تغرقْ إلا في بحرِ عيناكِ\nأنا لا أريدُ من الحياةِ سواكِ\nفالعمرُ دونكِ لا يُسمّى حياة 👑❤️",
+                        () => loadQuestion(1)
+                    );
+                } else {
+                    showFeedback(
+                        "😜🙈",
+                        "أمداج! ما تعرفين منو شمس وقمر يحيى؟",
+                        "لا شمس ولا قمر يغلبون نور عيونك يا أمونة!\nحاولي مرة ثانية واختاري الصح 😉💖",
+                        null
+                    );
+                }
+            } else if (qIndex === 1) {
+                if (opt.tag === "bestday") {
+                    showFeedback(
+                        "👑✨",
+                        "29/11/2026.. أحلى يوم بالحياة!",
+                        "هذا الجواب الأكثر صحة والأقرب للقلب!\n\nيَا نَجْمَةً سَكَنَتْ سَمَاءَ فُؤَادِي\nفَأَضَأْتِ دَرْبِي مِنْ سَنَا لَقْيَاكِ\nتَبْقَيْنَ أَنْتِ مَنَارَتِي وَحَبِيبَتِي\nوَيَظَلُّ قَلْبِي صَادِقاً يَهْوَاكِ 💕",
+                        () => loadQuestion(2)
+                    );
+                } else if (opt.tag === "confession") {
+                    showFeedback(
+                        "💌🥰",
+                        "30/5/2026.. تاريخ الاعتراف!",
+                        "يوم ما ينسى أبداً، بداية أجمل حكاية حب!\nوبعد اكو تاريخ أجمع وأحلى بالحياة (29/11/2026) 😉\n\nأحببتكِ لا لشيءٍ غير أنّي\nوجدتُ الروحَ تهواكِ باختياري ❤️",
+                        () => loadQuestion(2)
+                    );
+                } else if (opt.tag === "videocall") {
+                    showFeedback(
+                        "📹💓",
+                        "14/9/2026.. تاريخ أول مكالمة فيديو!",
+                        "أحلى نظرة وأحلى ابتسامة انطبعت بالذاكرة!\nوكل أيامك ويا يحيى حلوة، خصوصاً (29/11/2026) أحلى يوم بالحياة 😍\n\nإن غبتِ عن عيني فطيفكِ حاضرٌ\nوكأن كلّ الكونِ بعضٌ من هواكِ ✨",
+                        () => loadQuestion(2)
+                    );
+                }
+            }
+        }
+
+        function showFeedback(icon, title, msg, onNext) {
+            document.getElementById('feedback-icon').innerText = icon;
+            document.getElementById('feedback-title').innerText = title;
+            document.getElementById('feedback-msg').innerText = msg;
+            nextModalAction = onNext;
+            document.getElementById('feedback-modal').classList.add('open');
+        }
+
+        function closeFeedbackModal() {
+            document.getElementById('feedback-modal').classList.remove('open');
+            if (nextModalAction) {
+                const act = nextModalAction;
+                nextModalAction = null;
+                act();
+            }
+        }
+
+        /* ==============================================================
+           7. السؤال الثالث والمشاركة عبر إنستغرام
+        ============================================================== */
+        let userMessageText = "";
+
+        function submitOpenAnswer() {
+            const txt = document.getElementById('open-answer-text').value.trim();
+            if (!txt) {
+                alert("اكتبي ولو كلمة حلوة من قلبك يا أميرة يحيى 💕");
+                return;
+            }
+            userMessageText = `جواب أمونة على سؤال (أحلى شعور بالكون) 💖:\n"${txt}"`;
+            
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(userMessageText).catch(() => {});
+            }
+            document.getElementById('share-modal').classList.add('open');
+        }
+
+        function shareToApp(platform) {
+            const encoded = encodeURIComponent(userMessageText);
+            if (platform === 'instagram') {
+                alert("تم نسخ رسالتك الجميلة! 😍\nالآن راح يفتح الإنستغرام، سوي (لصق / Paste) وأرسليها ليحيى 💌");
+                window.open('https://www.instagram.com/direct/inbox/', '_blank');
+            } else if (platform === 'whatsapp') {
+                window.open(`https://wa.me/?text=${encoded}`, '_blank');
+            } else if (platform === 'telegram') {
+                window.open(`https://t.me/share/url?url=&text=${encoded}`, '_blank');
+            }
+        }
+
+        function finishShareAndGoFinale() {
+            document.getElementById('share-modal').classList.remove('open');
+            startFinaleSequence();
+        }
+
+        /* ==============================================================
+           8. الشاشة الختامية والقصيدة التي تكتب وتنزل الشاشة معها
+        ============================================================== */
+        function startFinaleSequence() {
+            switchScreen('screen-finale');
+            document.getElementById('finale-character-container').innerHTML = getAminaSVG(1);
+
+            const byeSpeech = "أهلاً وسهلاً بكم في عالم أمينة الافتراضي! ✨\nأوبس أوبس 🤭 أنا اليوم مشغولة بالدوام، خلوها غير يوم نكمل لعب! 👩‍⚕️💉\nبس لحظة.. اكو رسالة أخيرة من يحيى إلكِ 👇💖";
+
+            setTimeout(() => {
+                typeWriter('finale-typing', byeSpeech, 36, () => {
+                    document.getElementById('final-poem-box').style.display = 'block';
+                    typeFinalPoem();
+                });
+            }, 900);
+        }
+
+        function typeFinalPoem() {
+            const fullPoem = `أتيتُ إليكِ وفي فؤادي قصيدةٌ
+تُخبّئُ بين حروفها أشواقي
+فلما التقت عيناكِ عيني لحظةً
+أحسستُ أن العمرَ صار مذاقي
+كأني قبل اليوم لم أعرف الهوى
+ولم تشرق الدنيا على آفاقي
+وما كنتُ أدري أن لمسَ حنانكِ
+يُعيدُ إلى قلبِ المحبِّ خفاقي
+أحبكِ حباً لو يُوزَّعُ بعضهُ
+على الكونِ، صار الحبُّ بعضَ احتراقي
+فأنتِ التي إن أقبلت أقبلَ الهنا
+وإن غابت استوحشتُ كلَّ رفاقي
+سأبقى أحبكِ ما حييتُ، فإنني
+وجدتُ بكِ الدنيا، وغايةَ أشواقي ❤️👑`;
+
+            const container = document.getElementById('final-poem-container');
+            container.innerHTML = "";
+            let idx = 0;
+
+            const poemInterval = setInterval(() => {
+                if (idx < fullPoem.length) {
+                    const ch = fullPoem.charAt(idx);
+                    container.innerHTML += (ch === '\n') ? '<br>' : ch;
+                    container.scrollTop = container.scrollHeight;
+                    idx++;
+                } else {
+                    clearInterval(poemInterval);
+                    document.getElementById('btn-open-memories').style.display = 'inline-flex';
+                }
+            }, 48);
+        }
+
+        function openMemoriesModal() {
+            document.getElementById('memories-modal').classList.add('open');
+        }
+
+        /* ==============================================================
+           9. تشغيل القلوب والورود الخلفية باستمرار
+        ============================================================== */
+        function createFloatingParticles() {
+            const container = document.getElementById('particles-container');
+            const icons = ['💖', '🌷', '✨', '💕', '🌸', '❤️'];
+            setInterval(() => {
+                const item = document.createElement('div');
+                item.className = 'floating-item';
+                item.innerText = icons[Math.floor(Math.random() * icons.length)];
+                item.style.left = Math.random() * 100 + 'vw';
+                item.style.fontSize = (Math.random() * 14 + 14) + 'px';
+                item.style.animationDuration = (Math.random() * 5 + 6) + 's';
+                container.appendChild(item);
+
+                setTimeout(() => item.remove(), 11000);
+            }, 650);
+        }
+
+        createFloatingParticles();
+    </script>
+</body>
+</html>
